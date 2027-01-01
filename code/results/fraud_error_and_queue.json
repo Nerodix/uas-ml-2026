@@ -1,0 +1,297 @@
+{
+  "daily_250_summary": {
+    "caught_max": 88,
+    "caught_median": 79.5,
+    "caught_min": 73,
+    "days": 20,
+    "precision_max": 0.352,
+    "precision_min": 0.292
+  },
+  "false_alarm_case": {
+    "amount_rp": 1728000,
+    "case_type": "false_alarm",
+    "daily_rank": 1,
+    "day": 168,
+    "event_id": 3898050,
+    "in_top_250": true,
+    "is_fraud": 0,
+    "probability": 0.8671031964341278,
+    "second": 73432,
+    "shap_base_value": -5.6825,
+    "top_shap_drivers": [
+      {
+        "feature": "signal_01",
+        "shap_log_odds": 1.7512,
+        "value": 100.0
+      },
+      {
+        "feature": "amount_x_guest_device",
+        "shap_log_odds": 0.6998,
+        "value": 14.362475395202637
+      },
+      {
+        "feature": "pair_age_days",
+        "shap_log_odds": 0.6996,
+        "value": 0.0
+      },
+      {
+        "feature": "signal_05",
+        "shap_log_odds": 0.6958,
+        "value": 83.0
+      },
+      {
+        "feature": "currency",
+        "shap_log_odds": 0.6602,
+        "value": 3.0
+      },
+      {
+        "feature": "signal_03",
+        "shap_log_odds": 0.4414,
+        "value": 81.0
+      },
+      {
+        "feature": "amount_to_ref_ratio",
+        "shap_log_odds": 0.4169,
+        "value": 15.567567825317383
+      },
+      {
+        "feature": "session_seconds",
+        "shap_log_odds": 0.3136,
+        "value": 16.0
+      },
+      {
+        "feature": "signal_09",
+        "shap_log_odds": 0.3065,
+        "value": 82.0
+      },
+      {
+        "feature": "signal_07",
+        "shap_log_odds": 0.2539,
+        "value": 77.0
+      }
+    ]
+  },
+  "figures": [
+    "figures/fraud_model_comparison.png",
+    "figures/fraud_queue_tradeoff.png",
+    "figures/fraud_error_shap.png"
+  ],
+  "metric_limitation": {
+    "best_by_ap": "Ensemble (LGBM + XGB + CatBoost)",
+    "best_by_log_loss": "Ensemble (LGBM + XGB + CatBoost)",
+    "best_by_recall_at_250": "Ensemble (LGBM + XGB + CatBoost)",
+    "best_by_rupiah_recall": "Ensemble (LGBM + XGB + CatBoost)",
+    "count_recall_drop_from_expected_loss_pp": -5.989721779195461,
+    "expected_loss_ranking_recall_at_250": 0.2225766436292752,
+    "expected_loss_ranking_rupiah_recall_at_250": 0.5720372798817492,
+    "prob_ranking_recall_at_250": 0.2824738614212298,
+    "prob_ranking_rupiah_recall_at_250": 0.4507607476340196,
+    "rupiah_gain_from_expected_loss_pp": 12.127653224772967,
+    "undersampled_cal_log_loss": 0.045732070191922325,
+    "undersampled_cal_recall_at_250": 0.27219564061669327,
+    "undersampled_raw_log_loss": 0.09319523152572122,
+    "undersampled_raw_recall_at_250": 0.27219564061669327
+  },
+  "missed_fraud_case": {
+    "amount_rp": 1314000,
+    "case_type": "missed_fraud",
+    "daily_rank": 3817,
+    "day": 163,
+    "event_id": 2313792,
+    "in_top_250": false,
+    "is_fraud": 1,
+    "probability": 0.009700259520308117,
+    "second": 62434,
+    "shap_base_value": -5.6825,
+    "top_shap_drivers": [
+      {
+        "feature": "currency",
+        "shap_log_odds": 0.6833,
+        "value": 1.0
+      },
+      {
+        "feature": "amount_to_ref_ratio",
+        "shap_log_odds": 0.4695,
+        "value": 5.56779670715332
+      },
+      {
+        "feature": "signal_01",
+        "shap_log_odds": -0.3731,
+        "value": 39.0
+      },
+      {
+        "feature": "amount_to_limit_ratio",
+        "shap_log_odds": 0.2911,
+        "value": 0.10265625268220901
+      },
+      {
+        "feature": "signal_03",
+        "shap_log_odds": -0.2236,
+        "value": 34.0
+      },
+      {
+        "feature": "signal_05",
+        "shap_log_odds": -0.2026,
+        "value": 42.0
+      },
+      {
+        "feature": "signal_09",
+        "shap_log_odds": -0.1829,
+        "value": 29.0
+      },
+      {
+        "feature": "account_location_match",
+        "shap_log_odds": 0.1791,
+        "value": 0.0
+      },
+      {
+        "feature": "provider",
+        "shap_log_odds": 0.1394,
+        "value": 9.0
+      },
+      {
+        "feature": "signal_04",
+        "shap_log_odds": 0.1301,
+        "value": 77.0
+      }
+    ]
+  },
+  "queue_tradeoff": [
+    {
+      "daily_caught_max": 29,
+      "daily_caught_median": 24.0,
+      "daily_caught_min": 19,
+      "false_alarms": 527,
+      "k_per_day": 50,
+      "missed_fraud": 5170,
+      "n_caught": 473,
+      "n_days": 20,
+      "n_reviewed": 1000,
+      "n_true_fraud": 5643,
+      "precision_at_k": 0.473,
+      "recall_at_k": 0.08382066276803118,
+      "rupiah_recall_at_k": 0.15537263204461788
+    },
+    {
+      "daily_caught_max": 50,
+      "daily_caught_median": 41.0,
+      "daily_caught_min": 35,
+      "false_alarms": 1160,
+      "k_per_day": 100,
+      "missed_fraud": 4803,
+      "n_caught": 840,
+      "n_days": 20,
+      "n_reviewed": 2000,
+      "n_true_fraud": 5643,
+      "precision_at_k": 0.42,
+      "recall_at_k": 0.14885699096225413,
+      "rupiah_recall_at_k": 0.25969696490923166
+    },
+    {
+      "daily_caught_max": 62,
+      "daily_caught_median": 56.0,
+      "daily_caught_min": 52,
+      "false_alarms": 1876,
+      "k_per_day": 150,
+      "missed_fraud": 4519,
+      "n_caught": 1124,
+      "n_days": 20,
+      "n_reviewed": 3000,
+      "n_true_fraud": 5643,
+      "precision_at_k": 0.37466666666666665,
+      "recall_at_k": 0.19918483076377813,
+      "rupiah_recall_at_k": 0.343362176263129
+    },
+    {
+      "daily_caught_max": 75,
+      "daily_caught_median": 69.0,
+      "daily_caught_min": 63,
+      "false_alarms": 2624,
+      "k_per_day": 200,
+      "missed_fraud": 4267,
+      "n_caught": 1376,
+      "n_days": 20,
+      "n_reviewed": 4000,
+      "n_true_fraud": 5643,
+      "precision_at_k": 0.344,
+      "recall_at_k": 0.24384192805245436,
+      "rupiah_recall_at_k": 0.39411730628452857
+    },
+    {
+      "daily_caught_max": 88,
+      "daily_caught_median": 79.5,
+      "daily_caught_min": 73,
+      "false_alarms": 3406,
+      "k_per_day": 250,
+      "missed_fraud": 4049,
+      "n_caught": 1594,
+      "n_days": 20,
+      "n_reviewed": 5000,
+      "n_true_fraud": 5643,
+      "precision_at_k": 0.3188,
+      "recall_at_k": 0.2824738614212298,
+      "rupiah_recall_at_k": 0.4507607476340196
+    },
+    {
+      "daily_caught_max": 105,
+      "daily_caught_median": 97.0,
+      "daily_caught_min": 89,
+      "false_alarms": 5056,
+      "k_per_day": 350,
+      "missed_fraud": 3699,
+      "n_caught": 1944,
+      "n_days": 20,
+      "n_reviewed": 7000,
+      "n_true_fraud": 5643,
+      "precision_at_k": 0.2777142857142857,
+      "recall_at_k": 0.3444976076555024,
+      "rupiah_recall_at_k": 0.5176735359535986
+    },
+    {
+      "daily_caught_max": 127,
+      "daily_caught_median": 118.0,
+      "daily_caught_min": 104,
+      "false_alarms": 7669,
+      "k_per_day": 500,
+      "missed_fraud": 3312,
+      "n_caught": 2331,
+      "n_days": 20,
+      "n_reviewed": 10000,
+      "n_true_fraud": 5643,
+      "precision_at_k": 0.2331,
+      "recall_at_k": 0.4130781499202552,
+      "rupiah_recall_at_k": 0.592390943706255
+    },
+    {
+      "daily_caught_max": 152,
+      "daily_caught_median": 137.5,
+      "daily_caught_min": 127,
+      "false_alarms": 12227,
+      "k_per_day": 750,
+      "missed_fraud": 2870,
+      "n_caught": 2773,
+      "n_days": 20,
+      "n_reviewed": 15000,
+      "n_true_fraud": 5643,
+      "precision_at_k": 0.18486666666666668,
+      "recall_at_k": 0.49140528087896507,
+      "rupiah_recall_at_k": 0.6772453334316415
+    },
+    {
+      "daily_caught_max": 168,
+      "daily_caught_median": 152.0,
+      "daily_caught_min": 139,
+      "false_alarms": 16928,
+      "k_per_day": 1000,
+      "missed_fraud": 2571,
+      "n_caught": 3072,
+      "n_days": 20,
+      "n_reviewed": 20000,
+      "n_true_fraud": 5643,
+      "precision_at_k": 0.1536,
+      "recall_at_k": 0.5443912812333865,
+      "rupiah_recall_at_k": 0.7260781866346463
+    }
+  ],
+  "selected_model": "Ensemble (LGBM + XGB + CatBoost)"
+}
