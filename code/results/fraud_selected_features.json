@@ -1,0 +1,196 @@
+{
+  "composition": {
+    "acct_history": 7,
+    "causal_engineered": 9,
+    "dev_history": 5,
+    "non_history": 53,
+    "shop_history": 6
+  },
+  "cumulative_gain_share": 0.962448364317093,
+  "n_selected": 80,
+  "selected_features": [
+    "amount_x_guest_device",
+    "signal_01",
+    "signal_05",
+    "home_region",
+    "merchant_region",
+    "signal_09",
+    "network_zone",
+    "pair_age_days",
+    "region",
+    "provider",
+    "amount_to_ref_ratio",
+    "merchant_category",
+    "brand",
+    "guest_device",
+    "session_seconds",
+    "currency",
+    "signal_03",
+    "signal_02",
+    "browser",
+    "account_location_match",
+    "dev_90d_new_device",
+    "signal_04",
+    "account_group",
+    "signal_07",
+    "amount_to_limit_ratio",
+    "signal_06",
+    "signal_13",
+    "service_fee_rp",
+    "signal_08",
+    "region_mismatch",
+    "amount_to_basket_ratio",
+    "amount_rp",
+    "signal_10",
+    "signal_11",
+    "origin_app",
+    "merchant_segment",
+    "travel_km",
+    "signal_12",
+    "signal_15",
+    "hour",
+    "signal_14",
+    "signal_16",
+    "dev_90d_value_k",
+    "basket_ref_rp",
+    "language",
+    "device_age_days",
+    "profile_age_days",
+    "account_age_days",
+    "entry_point",
+    "shop_vel_1d_vs_30d",
+    "battery_pct",
+    "latency_ms",
+    "reference_amount_rp",
+    "merchant_age_days",
+    "limit_rp",
+    "os",
+    "acct_90d_value_k",
+    "cart_items",
+    "acct_90d_cross_area",
+    "screens",
+    "acct_14d_value_k",
+    "acct_3d_value_k",
+    "dev_30d_value_k",
+    "market_area_distance",
+    "acct_7d_value_k",
+    "merchant_group",
+    "acct_90d_txn",
+    "shop_1d_value_k",
+    "dev_30d_new_device",
+    "acct_30d_value_k",
+    "log_amount_rp",
+    "acct_val_1d_vs_30d",
+    "loyalty_band",
+    "shop_3d_weekend",
+    "shop_3d_value_k",
+    "shop_90d_large",
+    "acct_vel_1d_vs_30d",
+    "dev_7d_value_k",
+    "shop_90d_micro",
+    "shop_30d_value_k"
+  ],
+  "selection_method": "Top-80 berdasarkan total gain LightGBM pada data latih hari 1-160 (tanpa validasi)",
+  "top_25_with_gain_share": [
+    {
+      "feature": "amount_x_guest_device",
+      "gain_share": 0.14225
+    },
+    {
+      "feature": "signal_01",
+      "gain_share": 0.138
+    },
+    {
+      "feature": "signal_05",
+      "gain_share": 0.05089
+    },
+    {
+      "feature": "home_region",
+      "gain_share": 0.04573
+    },
+    {
+      "feature": "merchant_region",
+      "gain_share": 0.04501
+    },
+    {
+      "feature": "signal_09",
+      "gain_share": 0.04216
+    },
+    {
+      "feature": "network_zone",
+      "gain_share": 0.04003
+    },
+    {
+      "feature": "pair_age_days",
+      "gain_share": 0.03891
+    },
+    {
+      "feature": "region",
+      "gain_share": 0.03861
+    },
+    {
+      "feature": "provider",
+      "gain_share": 0.03742
+    },
+    {
+      "feature": "amount_to_ref_ratio",
+      "gain_share": 0.03397
+    },
+    {
+      "feature": "merchant_category",
+      "gain_share": 0.03357
+    },
+    {
+      "feature": "brand",
+      "gain_share": 0.02816
+    },
+    {
+      "feature": "guest_device",
+      "gain_share": 0.02288
+    },
+    {
+      "feature": "session_seconds",
+      "gain_share": 0.02208
+    },
+    {
+      "feature": "currency",
+      "gain_share": 0.01958
+    },
+    {
+      "feature": "signal_03",
+      "gain_share": 0.01543
+    },
+    {
+      "feature": "signal_02",
+      "gain_share": 0.01517
+    },
+    {
+      "feature": "browser",
+      "gain_share": 0.01479
+    },
+    {
+      "feature": "account_location_match",
+      "gain_share": 0.01212
+    },
+    {
+      "feature": "dev_90d_new_device",
+      "gain_share": 0.01166
+    },
+    {
+      "feature": "signal_04",
+      "gain_share": 0.00892
+    },
+    {
+      "feature": "account_group",
+      "gain_share": 0.00823
+    },
+    {
+      "feature": "signal_07",
+      "gain_share": 0.00749
+    },
+    {
+      "feature": "amount_to_limit_ratio",
+      "gain_share": 0.00691
+    }
+  ]
+}

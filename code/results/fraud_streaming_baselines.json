@@ -22,11 +22,11 @@
       "model": "SGD Streaming (80 non-riwayat)",
       "n_features": 80,
       "profile": {
-        "elapsed_sec": 11.869,
+        "elapsed_sec": 11.607,
         "hardware": "macOS (arm64), 10 CPU",
         "label": "SGD Streaming (80 non-riwayat)",
-        "peak_rss_mb": 1267.89,
-        "rss_before_mb": 754.2
+        "peak_rss_mb": 1282.77,
+        "rss_before_mb": 777.45
       },
       "settings": "SGD log_loss (partial_fit streaming), alpha=1e-4, log1p+Std"
     },
@@ -52,11 +52,11 @@
       "model": "SGD Streaming (512 lengkap)",
       "n_features": 512,
       "profile": {
-        "elapsed_sec": 75.782,
+        "elapsed_sec": 75.192,
         "hardware": "macOS (arm64), 10 CPU",
         "label": "SGD Streaming (512 lengkap)",
-        "peak_rss_mb": 4480.08,
-        "rss_before_mb": 1318.08
+        "peak_rss_mb": 4125.45,
+        "rss_before_mb": 1332.81
       },
       "settings": "SGD log_loss (partial_fit streaming), alpha=1e-4, log1p+Std"
     }
