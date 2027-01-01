@@ -1,0 +1,206 @@
+{
+  "category_seasonality": [
+    {
+      "dec_mean_22_23": 53.01557821856287,
+      "dec_vs_oct_ratio": 1.3555701700663347,
+      "kategori": "Kamar",
+      "n_products": 167,
+      "nov_mean_22_23": 47.18141841317365,
+      "oct_mean_22_23": 39.10943113772455,
+      "train_mean_unit": 47.69089860818903,
+      "zero_rate": 0.03549320278362195
+    },
+    {
+      "dec_mean_22_23": 40.29685160928144,
+      "dec_vs_oct_ratio": 0.9636516860720342,
+      "kategori": "Meja",
+      "n_products": 167,
+      "nov_mean_22_23": 42.86215849550898,
+      "oct_mean_22_23": 41.81682260479042,
+      "train_mean_unit": 39.76236041430652,
+      "zero_rate": 0.0420084661757566
+    },
+    {
+      "dec_mean_22_23": 62.49075207078313,
+      "dec_vs_oct_ratio": 1.4182346816531886,
+      "kategori": "Hadiah",
+      "n_products": 166,
+      "nov_mean_22_23": 57.82652484939759,
+      "oct_mean_22_23": 44.06234939759036,
+      "train_mean_unit": 38.40757794692283,
+      "zero_rate": 0.044253449609247805
+    },
+    {
+      "dec_mean_22_23": 46.92872848053892,
+      "dec_vs_oct_ratio": 1.3472994338688067,
+      "kategori": "Dapur",
+      "n_products": 167,
+      "nov_mean_22_23": 43.186494199101794,
+      "oct_mean_22_23": 34.83169910179641,
+      "train_mean_unit": 37.820361810163455,
+      "zero_rate": 0.05280612760964557
+    },
+    {
+      "dec_mean_22_23": 49.24569610778443,
+      "dec_vs_oct_ratio": 1.192490232843926,
+      "kategori": "Dekorasi",
+      "n_products": 167,
+      "nov_mean_22_23": 48.25383607784431,
+      "oct_mean_22_23": 41.29651946107784,
+      "train_mean_unit": 37.206777745185306,
+      "zero_rate": 0.049904414144683606
+    },
+    {
+      "dec_mean_22_23": 34.59262048192771,
+      "dec_vs_oct_ratio": 1.1920125119927139,
+      "kategori": "Penyimpanan",
+      "n_products": 166,
+      "nov_mean_22_23": 31.98628106174699,
+      "oct_mean_22_23": 29.02035015060241,
+      "train_mean_unit": 36.13461235143276,
+      "zero_rate": 0.034967996987951805
+    }
+  ],
+  "figure_path": "figures/ritel_audit_seasonality_promo.png",
+  "overview": [
+    {
+      "avg_price_rp": 46287.7027027027,
+      "discount_rate": 0.2802461993243243,
+      "display_rate": 0.12893243243243244,
+      "end_week": "2024-10-28",
+      "event_rate": 0.13999155405405406,
+      "mean_unit": 39.508230152027025,
+      "n_rows": 4736000,
+      "n_weeks": 148,
+      "split": "train",
+      "start_week": "2022-01-03",
+      "total_unit": 187110978.0,
+      "zero_rate": 0.04324619932432432
+    },
+    {
+      "avg_price_rp": 48918.5,
+      "discount_rate": 0.281078125,
+      "display_rate": 0.1281875,
+      "end_week": "2024-11-25",
+      "event_rate": 0.1484375,
+      "mean_unit": 47.6805703125,
+      "n_rows": 128000,
+      "n_weeks": 4,
+      "split": "validation",
+      "start_week": "2024-11-04",
+      "total_unit": 6103113.0,
+      "zero_rate": 0.0357734375
+    },
+    {
+      "avg_price_rp": 48918.5,
+      "discount_rate": 0.2806953125,
+      "display_rate": 0.129875,
+      "end_week": "2024-12-23",
+      "event_rate": 0.1875,
+      "mean_unit": null,
+      "n_rows": 128000,
+      "n_weeks": 4,
+      "split": "test",
+      "start_week": "2024-12-02",
+      "total_unit": null,
+      "zero_rate": null
+    }
+  ],
+  "promo_lift": [
+    {
+      "avg_discount_pct": 0.0,
+      "has_discount": false,
+      "has_display": 0,
+      "has_event": 0,
+      "lift_vs_nonpromo": 1.0,
+      "mean_unit": 31.537078515693054,
+      "n_rows": 2726525
+    },
+    {
+      "avg_discount_pct": 0.0,
+      "has_discount": false,
+      "has_display": 0,
+      "has_event": 1,
+      "lift_vs_nonpromo": 1.2846854394250016,
+      "mean_unit": 40.51522557111391,
+      "n_rows": 443563
+    },
+    {
+      "avg_discount_pct": 0.0,
+      "has_discount": false,
+      "has_display": 1,
+      "has_event": 0,
+      "lift_vs_nonpromo": 1.3801720578488386,
+      "mean_unit": 43.52659455354448,
+      "n_rows": 205418
+    },
+    {
+      "avg_discount_pct": 0.0,
+      "has_discount": false,
+      "has_display": 1,
+      "has_event": 1,
+      "lift_vs_nonpromo": 1.7610234906432662,
+      "mean_unit": 55.537536092396536,
+      "n_rows": 33248
+    },
+    {
+      "avg_discount_pct": 15.107240793145941,
+      "has_discount": true,
+      "has_display": 0,
+      "has_event": 0,
+      "lift_vs_nonpromo": 1.5061655011108719,
+      "mean_unit": 47.50005966616174,
+      "n_rows": 821236
+    },
+    {
+      "avg_discount_pct": 15.096716199683705,
+      "has_discount": true,
+      "has_display": 0,
+      "has_event": 1,
+      "lift_vs_nonpromo": 1.9274963842901744,
+      "mean_unit": 60.7876048100737,
+      "n_rows": 134052
+    },
+    {
+      "avg_discount_pct": 15.095975561329618,
+      "has_discount": true,
+      "has_display": 1,
+      "has_event": 0,
+      "lift_vs_nonpromo": 2.067563767682841,
+      "mean_unit": 65.20492087761592,
+      "n_rows": 319821
+    },
+    {
+      "avg_discount_pct": 15.084584843776971,
+      "has_discount": true,
+      "has_display": 1,
+      "has_event": 1,
+      "lift_vs_nonpromo": 2.648182175308601,
+      "mean_unit": 83.51592918656617,
+      "n_rows": 52137
+    }
+  ],
+  "slow_sellers": {
+    "definition": "Pasangan (cabang, produk) pada kuartil bawah (P25) rata-rata unit mingguan di train",
+    "n_slow_series": 8003,
+    "n_total_series": 32000,
+    "quantile": 0.25,
+    "regular_mean_zero_rate": 0.006928794027181325,
+    "slow_mean_zero_rate": 0.15214395952869025,
+    "slow_series_share": 0.25009375,
+    "slow_volume_share_train": 0.03310702058326049,
+    "threshold_mean_unit": 9.41891891891892
+  },
+  "stok_summary": {
+    "isi_karton_counts": {
+      "12": 8024,
+      "4": 8026,
+      "6": 7909,
+      "8": 8041
+    },
+    "n_rows": 32000,
+    "stok_awal_mean": 95.7045,
+    "stok_awal_median": 44.0,
+    "stok_awal_zero_count": 56
+  }
+}
