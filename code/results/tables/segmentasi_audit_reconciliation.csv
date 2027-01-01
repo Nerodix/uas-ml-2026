@@ -1,0 +1,4 @@
+sumber,baris_sebelum,baris_sesudah_join,total_sebelum,total_sesudah_join,selisih,catatan
+Pesanan (transactions),10000000,10000000,2003907675250,2003907675250,0,"Total paid_rp (int64), 0 selisih rumus harga x qty - diskon + ongkir"
+Interaksi aplikasi (browsing_history),15000000,15000000,496736419,496736419,0,"Total dwell_sec (int64), agregasi terpisah sebelum LEFT JOIN 1:1"
+Ulasan (customer_reviews),1642640,1642640,1642640,1642640,0,"Delay 1-14 hari; 28,764 ulasan melintasi cutoff hari 540"

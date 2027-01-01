@@ -1,0 +1,74 @@
+{
+  "activity_cohorts": [
+    {
+      "avg_browse_events": 0.0,
+      "avg_orders": 0.0,
+      "avg_tenure_days": 66.28937552641078,
+      "has_browse": false,
+      "has_order": false,
+      "n_customers": 8311
+    },
+    {
+      "avg_browse_events": 7.538213349465618,
+      "avg_orders": 0.0,
+      "avg_tenure_days": 175.64367816091954,
+      "has_browse": true,
+      "has_order": false,
+      "n_customers": 9918
+    },
+    {
+      "avg_browse_events": 0.0,
+      "avg_orders": 3.1412006458241595,
+      "avg_tenure_days": 142.1183032437986,
+      "has_browse": false,
+      "has_order": true,
+      "n_customers": 6813
+    },
+    {
+      "avg_browse_events": 31.424328045848263,
+      "avg_orders": 21.009434518420576,
+      "avg_tenure_days": 531.535935809061,
+      "has_browse": true,
+      "has_order": true,
+      "n_customers": 474958
+    }
+  ],
+  "browsing": {
+    "n_browsing_customers": 484876.0,
+    "n_events": 15000000.0,
+    "n_sessions": 9614598.0,
+    "total_dwell_sec": 496736419.0
+  },
+  "customers": {
+    "day1_customers": 260198.0,
+    "max_signup_day": 630.0,
+    "min_signup_day": 1.0,
+    "n_customers": 500000.0,
+    "n_unique_customers": 500000.0,
+    "notifications_on_rate": 0.622944,
+    "registered_after_540": 22969.0,
+    "registered_by_540": 477031.0
+  },
+  "figure_path": "figures/segmentasi_audit_overview.png",
+  "reconciliation_exact": true,
+  "reviews": {
+    "avg_stars": 4.142021988993328,
+    "customer_mismatches": 0.0,
+    "late_reviews_crossing_540": 28764.0,
+    "max_delay_days": 14.0,
+    "min_delay_days": 1.0,
+    "n_reviewing_customers": 374800.0,
+    "n_reviews": 1642640.0,
+    "n_unique_reviewed_orders": 1642640.0,
+    "orphan_reviews": 0.0
+  },
+  "transactions": {
+    "formula_mismatches": 0.0,
+    "free_shipping_rate": 0.2426558,
+    "n_buying_customers": 481771.0,
+    "n_orders": 10000000.0,
+    "n_unique_orders": 10000000.0,
+    "total_paid_rp": 2003907675250.0,
+    "voucher_order_rate": 0.369888
+  }
+}
