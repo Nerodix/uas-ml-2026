@@ -1,0 +1,215 @@
+{
+  "entity_overlap": {
+    "account_id": {
+      "test_seen_in_train_val": 0.9712204136126117,
+      "val_seen_in_train": 0.9711738484398217
+    },
+    "device_id": {
+      "test_seen_in_train_val": 0.9754886461626904,
+      "val_seen_in_train": 0.9748267561455978
+    },
+    "merchant_id": {
+      "test_seen_in_train_val": 0.9808451650844325,
+      "val_seen_in_train": 0.9787762088147197
+    }
+  },
+  "feature_group_counts": {
+    "Akun": 16,
+    "Merchant": 12,
+    "Perangkat dan sesi": 16,
+    "Riwayat akun": 144,
+    "Riwayat merchant": 144,
+    "Riwayat perangkat": 144,
+    "Telemetri": 16,
+    "Transaksi": 20
+  },
+  "figure_path": "figures/fraud_audit_rate_signals.png",
+  "negative_non_signal_columns_sample": [],
+  "signal_audit": [
+    {
+      "fraud_rate_if_missing_pct": 0.963,
+      "fraud_rate_if_observed_pct": 1.012,
+      "signal": "signal_01",
+      "tr_miss_pct": 1.929,
+      "va_miss_pct": 1.923
+    },
+    {
+      "fraud_rate_if_missing_pct": 0.999,
+      "fraud_rate_if_observed_pct": 1.012,
+      "signal": "signal_02",
+      "tr_miss_pct": 3.242,
+      "va_miss_pct": 3.233
+    },
+    {
+      "fraud_rate_if_missing_pct": 0.996,
+      "fraud_rate_if_observed_pct": 1.012,
+      "signal": "signal_03",
+      "tr_miss_pct": 4.529,
+      "va_miss_pct": 4.581
+    },
+    {
+      "fraud_rate_if_missing_pct": 1.023,
+      "fraud_rate_if_observed_pct": 1.01,
+      "signal": "signal_04",
+      "tr_miss_pct": 5.855,
+      "va_miss_pct": 5.804
+    },
+    {
+      "fraud_rate_if_missing_pct": 1.007,
+      "fraud_rate_if_observed_pct": 1.011,
+      "signal": "signal_05",
+      "tr_miss_pct": 7.165,
+      "va_miss_pct": 7.138
+    },
+    {
+      "fraud_rate_if_missing_pct": 0.991,
+      "fraud_rate_if_observed_pct": 1.013,
+      "signal": "signal_06",
+      "tr_miss_pct": 8.417,
+      "va_miss_pct": 8.457
+    },
+    {
+      "fraud_rate_if_missing_pct": 1.027,
+      "fraud_rate_if_observed_pct": 1.011,
+      "signal": "signal_07",
+      "tr_miss_pct": 1.932,
+      "va_miss_pct": 1.964
+    },
+    {
+      "fraud_rate_if_missing_pct": 0.993,
+      "fraud_rate_if_observed_pct": 1.012,
+      "signal": "signal_08",
+      "tr_miss_pct": 3.232,
+      "va_miss_pct": 3.229
+    },
+    {
+      "fraud_rate_if_missing_pct": 1.012,
+      "fraud_rate_if_observed_pct": 1.011,
+      "signal": "signal_09",
+      "tr_miss_pct": 4.53,
+      "va_miss_pct": 4.52
+    },
+    {
+      "fraud_rate_if_missing_pct": 1.001,
+      "fraud_rate_if_observed_pct": 1.012,
+      "signal": "signal_10",
+      "tr_miss_pct": 5.837,
+      "va_miss_pct": 5.816
+    },
+    {
+      "fraud_rate_if_missing_pct": 1.016,
+      "fraud_rate_if_observed_pct": 1.011,
+      "signal": "signal_11",
+      "tr_miss_pct": 7.136,
+      "va_miss_pct": 7.136
+    },
+    {
+      "fraud_rate_if_missing_pct": 0.984,
+      "fraud_rate_if_observed_pct": 1.014,
+      "signal": "signal_12",
+      "tr_miss_pct": 8.436,
+      "va_miss_pct": 8.5
+    },
+    {
+      "fraud_rate_if_missing_pct": 1.002,
+      "fraud_rate_if_observed_pct": 1.011,
+      "signal": "signal_13",
+      "tr_miss_pct": 1.933,
+      "va_miss_pct": 1.918
+    },
+    {
+      "fraud_rate_if_missing_pct": 1.022,
+      "fraud_rate_if_observed_pct": 1.011,
+      "signal": "signal_14",
+      "tr_miss_pct": 3.229,
+      "va_miss_pct": 3.259
+    },
+    {
+      "fraud_rate_if_missing_pct": 1.002,
+      "fraud_rate_if_observed_pct": 1.012,
+      "signal": "signal_15",
+      "tr_miss_pct": 4.542,
+      "va_miss_pct": 4.566
+    },
+    {
+      "fraud_rate_if_missing_pct": 0.997,
+      "fraud_rate_if_observed_pct": 1.012,
+      "signal": "signal_16",
+      "tr_miss_pct": 5.851,
+      "va_miss_pct": 5.868
+    }
+  ],
+  "signal_treatment": "Konversi nilai sentinel -1 menjadi NaN (native missing split pada GBDT; imputasi median train pada model linear SGD) ditambah fitur agregat n_missing_signals.",
+  "signals_with_sentinel_minus1": [
+    "signal_01",
+    "signal_02",
+    "signal_03",
+    "signal_04",
+    "signal_05",
+    "signal_06",
+    "signal_07",
+    "signal_08",
+    "signal_09",
+    "signal_10",
+    "signal_11",
+    "signal_12",
+    "signal_13",
+    "signal_14",
+    "signal_15",
+    "signal_16"
+  ],
+  "splits": [
+    {
+      "fraud_mean_amt": 537093.6086042774,
+      "fraud_rate": 0.01011125,
+      "max_day": 160,
+      "mean_amount_rp": 233453.6005,
+      "min_day": 1,
+      "n_accounts": 140006,
+      "n_days": 160,
+      "n_devices": 199066,
+      "n_fraud": 40445.0,
+      "n_merchants": 11512,
+      "n_rows": 4000000,
+      "normal_mean_amt": 230352.06001684532,
+      "split": "train"
+    },
+    {
+      "fraud_mean_amt": 504728.8676236045,
+      "fraud_rate": 0.011286,
+      "max_day": 180,
+      "mean_amount_rp": 238049.498,
+      "min_day": 161,
+      "n_accounts": 111045,
+      "n_days": 20,
+      "n_devices": 137090,
+      "n_fraud": 5643.0,
+      "n_merchants": 11685,
+      "n_rows": 500000,
+      "normal_mean_amt": 235005.3989323505,
+      "split": "validation"
+    },
+    {
+      "fraud_mean_amt": null,
+      "fraud_rate": null,
+      "max_day": 200,
+      "mean_amount_rp": 237192.736,
+      "min_day": 181,
+      "n_accounts": 113101,
+      "n_days": 20,
+      "n_devices": 139160,
+      "n_fraud": null,
+      "n_merchants": 11903,
+      "n_rows": 500000,
+      "normal_mean_amt": null,
+      "split": "test"
+    }
+  ],
+  "train_fraud_rate": 0.01011125,
+  "val_fraud_rate": 0.011286,
+  "val_fraud_rate_relative_shift_pct": 11.618247002101612,
+  "val_n_fraud": 5643,
+  "val_recall_at_250_theoretical_ceiling": 0.886053517632465,
+  "val_review_capacity_total": 5000,
+  "val_unavoidable_missed_fraud_floor": 643
+}
