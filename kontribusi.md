@@ -24,10 +24,20 @@ Seluruh kode, pengujian, dokumentasi, berkas prediksi, dan laporan akhir dikemba
   - [PR #4](https://github.com/Nerodix/uas-ml-2026/pull/4) — `feat(segmentasi): audit rekonsiliasi int64 dan 38 fitur perilaku lintas 5 sumber`
   - [PR #7](https://github.com/Nerodix/uas-ml-2026/pull/7) — `feat(fraud): complete GBDT modeling, 250/day queue analysis, and prediksi_klasifikasi.csv`
   - [PR #9](https://github.com/Nerodix/uas-ml-2026/pull/9) — `docs: add final laporan.pdf covering Tasks 1–3, ablations, simulations, and citations`
+  - [PR #10](https://github.com/Nerodix/uas-ml-2026/pull/10) — `docs(kontribusi): update Firdaus role, PR links, AI disclosure, and sign-off`
 
 ### Rainaldi Pakpahan (`@rainaldipakpahan`)
-- **Peran:** *(diperbarui oleh Rainaldi pada PR kontribusi berikutnya)*
-- **Pull Requests:** *(diperbarui oleh Rainaldi pada PR kontribusi berikutnya)*
+- **Peran:**
+  - Tugas 2 (Regresi Ritel): audit panel lengkap, efek promosi multiplikatif, musiman kategori, definisi *slow sellers* murni data latih, baseline 4 pekan, mesin rekayasa 64 fitur langsung berbasis matriks padat 2D NumPy bebas *disk spill* (`src/ritel/{audit,baseline,features}.py`, `tests/test_ritel_features.py`), serta perbaikan konfigurasi *working-directory* CI.
+  - Tugas 3 (*Clustering* Segmentasi): pembangunan representasi RFM/Scaled 38D/PCA 13D/UMAP 8D (`src/segmentasi/representation.py`), eksperimen 3 keluarga algoritma (`MiniBatchKMeans`, `KMeans`, `GMM`, `Birch+Ward`) beserta validasi temporal 540->630 dan uji stabilitas 5-run ARI/NMI (`src/segmentasi/clustering.py`), profil 12 segmen hari 630 + pasangan kembar RFM + desain RCT (`src/segmentasi/{profiling,pipeline}.py`), keluaran `cluster.csv`, serta notebook `03_segmentasi_clustering.ipynb`.
+  - Tugas 1 (Klasifikasi Fraud): audit 5 juta transaksi via DuckDB (lonjakan laju fraud, batas atas teoretis kapasitas 250/hari, pola sentinel `-1`), loader *streaming* PyArrow + 14 fitur rasio kausal, baseline `SGDClassifier` 80 vs 512 fitur (`src/fraud/{audit,loader,baseline}.py`, `tests/test_fraud_loader.py`).
+  - Dokumentasi akhir panduan reproduksi (`code/README.md`) dan ringkasan repositori (`README.md`), serta *code review* dan penggabungan PR #1, PR #3, PR #4, PR #7, PR #9, dan PR #10.
+- **Pull Requests:**
+  - [PR #2](https://github.com/Nerodix/uas-ml-2026/pull/2) — `feat(ritel): audit data, baseline 4 pekan, dan fitur direct multi-step`
+  - [PR #5](https://github.com/Nerodix/uas-ml-2026/pull/5) — `feat(segmentasi): representasi, 3 algoritma clustering, stabilitas, validasi 540->630, dan cluster.csv`
+  - [PR #6](https://github.com/Nerodix/uas-ml-2026/pull/6) — `feat(fraud): audit fraud rate dan sentinel -1, loader streaming, serta baseline SGD`
+  - [PR #8](https://github.com/Nerodix/uas-ml-2026/pull/8) — `docs: finalize reproduction guide, module layout, and runtime profile`
+  - [PR #11](https://github.com/Nerodix/uas-ml-2026/pull/11) — `docs(kontribusi): complete Rainaldi role, PR links, and final member sign-off`
 
 ## Penggunaan Alat AI dan Verifikasi
 
@@ -42,4 +52,4 @@ Seluruh keluaran yang dibantu AI tidak diterima begitu saja, melainkan diverifik
 
 Seluruh anggota telah meninjau, memahami, dan menyetujui pembagian kontribusi serta deklarasi di atas:
 - [x] Firdaus Arif Ramadhani (`101032300131`)
-- [ ] Rainaldi Pakpahan (`101032300084`)
+- [x] Rainaldi Pakpahan (`101032300084`)
