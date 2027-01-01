@@ -1,0 +1,11 @@
+model,feature_set,n_features,settings,recall_at_250,precision_at_250,average_precision,rupiah_recall_at_250,log_loss,brier_score,train_time_sec,peak_rss_mb,hardware
+SGD Streaming (80 non-riwayat),80 non-riwayat,80,"SGD log_loss (partial_fit streaming), alpha=1e-4, log1p+Std",0.2692,0.3038,0.1921,0.443,0.04654,0.00997,11.607,1282.77,"macOS (arm64), 10 CPU"
+SGD Streaming (512 lengkap),512 lengkap (80 + 432 riwayat),512,"SGD log_loss (partial_fit streaming), alpha=1e-4, log1p+Std",0.2493,0.2814,0.1721,0.4204,0.04805,0.01013,75.192,4125.45,"macOS (arm64), 10 CPU"
+LightGBM (80 non-riwayat),80 non-riwayat,80,"binary, 650 trees, leaves=63, lr=0.05",0.2726,0.3076,0.2025,0.4295,0.04588,0.00994,101.149,5620.16,"macOS (arm64), 10 CPU"
+LightGBM (526 lengkap + rasio),526 (80 + 432 riwayat + 14 rasio kausal),526,"binary, 700 trees, leaves=63, colsample=0.55",0.2747,0.31,0.2041,0.4355,0.04573,0.00992,781.473,10996.97,"macOS (arm64), 10 CPU"
+LightGBM (Top-80 terpilih),Top-80 (seleksi train-only),80,"binary, 850 trees, leaves=63, lr=0.045",0.2754,0.3108,0.2036,0.4377,0.04577,0.00992,160.683,10996.97,"macOS (arm64), 10 CPU"
+"LightGBM (Top-80, under 1:10 mentah)",Top-80 (train under 1:10),80,"Undersampling train 1:10 (445k baris), skor mentah",0.2722,0.3072,0.2014,0.4284,0.0932,0.02164,31.09,10996.97,"macOS (arm64), 10 CPU"
+"LightGBM (Top-80, under 1:10 + Bayes)",Top-80 (train under 1:10),80,Undersampling train 1:10 + koreksi prior-odds Bayes,0.2722,0.3072,0.2014,0.4284,0.04573,0.00991,31.09,10996.97,"macOS (arm64), 10 CPU"
+XGBoost hist (Top-80 terpilih),Top-80 (seleksi train-only),80,"hist, 650 trees, depth=7, lr=0.05",0.2784,0.3142,0.2076,0.4416,0.0454,0.00987,87.865,10996.97,"macOS (arm64), 10 CPU"
+CatBoost (Top-80 terpilih),Top-80 (seleksi train-only),80,"oblivious, 850 trees, depth=6, lr=0.06",0.2796,0.3156,0.2069,0.4417,0.04529,0.00986,167.744,10996.97,"macOS (arm64), 10 CPU"
+Ensemble (LGBM + XGB + CatBoost),Top-80 (seleksi train-only),80,Rata-rata probabilitas 3 keluarga GBDT (Top-80),0.2825,0.3188,0.2117,0.4508,0.04519,0.00983,416.292,10996.97,"macOS (arm64), 10 CPU"

@@ -1,0 +1,24 @@
+{
+  "average_precision": 0.21171381037217055,
+  "false_alarm_event_id": 3898050,
+  "missed_fraud_event_id": 2313792,
+  "precision_at_250": 0.3188,
+  "recall_at_250": 0.2824738614212298,
+  "refit_profile": {
+    "elapsed_sec": 524.539,
+    "hardware": "macOS (arm64), 10 CPU",
+    "label": "fraud_final_refit",
+    "peak_rss_mb": 10996.97,
+    "rss_before_mb": 10996.97
+  },
+  "rupiah_recall_at_250": 0.4507607476340196,
+  "selected_model": "Ensemble (LGBM + XGB + CatBoost)",
+  "submission_validation": {
+    "max_prob": 0.8445986430553446,
+    "mean_prob": 0.011645690245370736,
+    "median_prob": 0.0030727020511254117,
+    "min_prob": 0.00021140794028735814,
+    "rows": 500000
+  },
+  "val_recall_ceiling": 0.886053517632465
+}
