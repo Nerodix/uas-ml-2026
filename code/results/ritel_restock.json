@@ -1,0 +1,82 @@
+{
+  "critical_quantile": 0.8,
+  "december_plan_summary": {
+    "extra_safety_units": 1278818.0,
+    "policy_a_total_order_units": 3740910.0,
+    "policy_a_zero_order_series": 1183,
+    "policy_b_total_order_units": 5019728.0,
+    "policy_b_zero_order_series": 288,
+    "total_predicted_4w_units": 6659101.92190145,
+    "total_stok_awal_units": 3062544.0
+  },
+  "figure_path": "figures/ritel_restock_simulation.png",
+  "safety_factors_by_volume_quintile": {
+    "0": 1.3508,
+    "1": 1.2449,
+    "2": 1.209,
+    "3": 1.2016,
+    "4": 1.1829
+  },
+  "scenarios": [
+    {
+      "demand_multiplier": 1.0,
+      "policy_a_cost_b_rp": 2.889160157066502,
+      "policy_a_cost_rp": 2889160157.066502,
+      "policy_a_leftover_units": 534703.8714386598,
+      "policy_a_stockout_units": 588614.0714069605,
+      "policy_b_cost_b_rp": 2.1237933414719254,
+      "policy_b_cost_rp": 2123793341.4719253,
+      "policy_b_leftover_units": 1404684.9083197447,
+      "policy_b_stockout_units": 179777.10828804524,
+      "saving_pct": 26.490979176858414,
+      "saving_rp": 765366815.5945768,
+      "scenario": "normal_empirical",
+      "scenario_label": "Galat empiris validasi (1,00x)"
+    },
+    {
+      "demand_multiplier": 0.9,
+      "policy_a_cost_b_rp": 2.0018853887283705,
+      "policy_a_cost_rp": 2001885388.7283707,
+      "policy_a_leftover_units": 903425.1083912669,
+      "policy_a_stockout_units": 274615.0700842759,
+      "policy_b_cost_b_rp": 2.2308020961129604,
+      "policy_b_cost_rp": 2230802096.1129603,
+      "policy_b_leftover_units": 1972262.8498681851,
+      "policy_b_stockout_units": 64634.81156119392,
+      "saving_pct": -11.435055606754851,
+      "saving_rp": -228916707.38458967,
+      "scenario": "soft_demand",
+      "scenario_label": "Permintaan melambat (0,90x)"
+    },
+    {
+      "demand_multiplier": 1.1,
+      "policy_a_cost_b_rp": 4.476749035157085,
+      "policy_a_cost_rp": 4476749035.157085,
+      "policy_a_leftover_units": 298315.006769835,
+      "policy_a_stockout_units": 1044608.5070968125,
+      "policy_b_cost_b_rp": 2.574734045582672,
+      "policy_b_cost_rp": 2574734045.582672,
+      "policy_b_leftover_units": 940966.4088549525,
+      "policy_b_stockout_units": 408441.90918192995,
+      "saving_pct": 42.486522577821326,
+      "saving_rp": 1902014989.5744133,
+      "scenario": "surge_demand",
+      "scenario_label": "Lonjakan akhir tahun (1,10x)"
+    },
+    {
+      "demand_multiplier": 1.2,
+      "policy_a_cost_b_rp": 6.533548425020148,
+      "policy_a_cost_rp": 6533548425.020147,
+      "policy_a_leftover_units": 162263.93085988378,
+      "policy_a_stockout_units": 1592821.1235400655,
+      "policy_b_cost_b_rp": 3.602777709496717,
+      "policy_b_cost_rp": 3602777709.496717,
+      "policy_b_leftover_units": 599164.1877551976,
+      "policy_b_stockout_units": 750903.3804353795,
+      "saving_pct": 44.857258642180994,
+      "saving_rp": 2930770715.5234303,
+      "scenario": "high_surge",
+      "scenario_label": "Lonjakan kuat (1,20x)"
+    }
+  ]
+}
