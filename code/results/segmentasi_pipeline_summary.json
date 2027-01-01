@@ -1,0 +1,75 @@
+{
+  "final_day630_profile": {
+    "elapsed_sec": 8.415,
+    "hardware": "macOS (arm64), 10 CPU",
+    "label": "seg_final_day630",
+    "peak_rss_mb": 6441.56,
+    "rss_before_mb": 6441.56
+  },
+  "late_reviews_crossing_540": 28764.0,
+  "rfm_similar_pair": {
+    "action_a": "Rekomendasi produk",
+    "action_b": "Voucher",
+    "cluster_a": 5,
+    "cluster_b": 7,
+    "comparison": {
+      "mean_aov_k": [
+        183.65740966796875,
+        169.26712036132812
+      ],
+      "mean_browse_per_30d": [
+        3.462270736694336,
+        1.3438160419464111
+      ],
+      "mean_n_categories": [
+        4.906745433807373,
+        4.066937446594238
+      ],
+      "mean_voucher_rate": [
+        0.2913253605365753,
+        0.7579518556594849
+      ],
+      "median_frequency": [
+        9.0,
+        10.0
+      ],
+      "median_monetary_m": [
+        1.3903000354766846,
+        1.420799970626831
+      ],
+      "median_recency": [
+        30.0,
+        29.0
+      ]
+    },
+    "name_a": "Penjelajah App Intensif",
+    "name_b": "Pemburu Voucher Menengah",
+    "non_rfm_distance_std": 2.975,
+    "rfm_distance_std": 0.078
+  },
+  "selected_k": 12,
+  "selected_model": "KMeans Scaled (38D) (K=12)",
+  "stability_ari_mean": 0.984759908708979,
+  "stability_nmi_mean": 0.9813110032473968,
+  "submission_validation": {
+    "cluster_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "n_clusters": 12,
+    "noise_count": 0,
+    "noise_share": 0.0,
+    "rows": 500000
+  },
+  "temporal_r2_mean": 0.30355793242863877
+}
