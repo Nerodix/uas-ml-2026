@@ -1,6 +1,6 @@
 # Panduan Reproduksi Kode — UAS Machine Learning 2026
 
-Seluruh eksperimen, audit data, pelatihan model, tabel hasil laporan, grafik, dan ketiga berkas prediksi (`prediksi_klasifikasi.csv`, `prediksi_regresi.csv`, `cluster.csv`) disusun agar dapat direproduksi secara deterministik dari dataset yang disediakan.
+Seluruh audit data, rekayasa fitur, pelatihan model, simulasi keputusan, tabel laporan, grafik, dan ketiga berkas prediksi (`prediksi_klasifikasi.csv`, `prediksi_regresi.csv`, `cluster.csv`) disusun agar dapat direproduksi secara deterministik dari dataset yang disediakan.
 
 ## Struktur Direktori `code/`
 
@@ -11,10 +11,13 @@ code/
 ├── uv.lock                    # Lockfile dependensi persis
 ├── requirements.txt           # Versi paket terkunci untuk pip
 ├── run_all.py                 # Entrypoint tunggal seluruh pipeline & verifikasi
-├── notebooks/                 # Notebook per tugas yang memanggil fungsi modular di src/
-├── tests/                     # Unit test metrik, guard anti-leakage, dan validator CSV
-├── results/                   # Ringkasan JSON dan tabel CSV sumber angka laporan
-├── figures/                   # Grafik siap cetak (lebar 6,7 inci, 300 DPI)
+├── notebooks/
+│   ├── 01_fraud_klasifikasi.ipynb     # Ringkasan interaktif Tugas 1 (terjalankan)
+│   ├── 02_ritel_regresi.ipynb         # Ringkasan interaktif Tugas 2 (terjalankan)
+│   └── 03_segmentasi_clustering.ipynb # Ringkasan interaktif Tugas 3 (terjalankan)
+├── tests/                     # 23 unit test (metrik, guard anti-leakage, fitur, validator CSV)
+├── results/                   # Ringkasan JSON dan 22 tabel CSV sumber angka laporan
+├── figures/                   # 12 grafik siap cetak (lebar 6,7 inci, 300 DPI)
 └── src/
     ├── config.py              # Path dataset, konstanta domain, dan SEED global (= 42)
     ├── core/
@@ -23,9 +26,9 @@ code/
     │   ├── metrics.py         # Metrik evaluasi seragam untuk Tugas 1, 2, dan 3
     │   ├── plotting.py        # Tema grafik EYD (koma desimal, palet seragam, 300 DPI)
     │   └── profiling.py       # Penguncian seed, metadata lingkungan, waktu, dan peak RSS
-    ├── ritel/                 # Pipeline Tugas 2 (peramalan penjualan 4 pekan)
-    ├── segmentasi/            # Pipeline Tugas 3 (segmentasi 500.000 pelanggan)
-    └── fraud/                 # Pipeline Tugas 1 (deteksi fraud 5 juta transaksi)
+    ├── fraud/                 # Tugas 1: audit, loader, baseline, models, analysis, pipeline
+    ├── ritel/                 # Tugas 2: audit, baseline, features, models, analysis, restock, pipeline
+    └── segmentasi/            # Tugas 3: audit, features, representation, clustering, profiling, pipeline
 ```
 
 ## Prasyarat Dataset
@@ -56,23 +59,42 @@ source .venv/bin/activate
 pip install -r code/requirements.txt
 ```
 
-## Menjalankan Pemeriksaan & Pipeline
+## Perintah Tunggal Reproduksi & Verifikasi
 
 ```bash
 # 1. Verifikasi versi Python, pustaka, dan kelengkapan dataset
 python code/run_all.py --check-env
 
-# 2. Jalankan unit test metrik, guard anti-leakage, dan validator CSV
+# 2. Jalankan 23 unit test metrik, guard anti-leakage, fitur, dan validator CSV
 pytest -c code/pyproject.toml code/tests
 
-# 3. Jalankan seluruh pipeline dan reproduksi tabel laporan + 3 CSV prediksi
+# 3. Satu perintah untuk mereproduksi seluruh tabel laporan, grafik, dan 3 berkas CSV
 python code/run_all.py
 
-# 4. Validasi ulang ketiga berkas CSV terhadap sample_submission.csv
+# 4. Validasi ulang ketiga berkas CSV di root terhadap sample_submission.csv
 python code/run_all.py --validate-csvs
 ```
 
-Untuk menjalankan satu tugas saja, gunakan opsi `--stages`, misalnya `python code/run_all.py --stages ritel`.
+Untuk menjalankan satu tahap saja, gunakan opsi `--stages`:
+
+```bash
+python code/run_all.py --stages ritel
+python code/run_all.py --stages segmentasi
+python code/run_all.py --stages fraud
+```
+
+Setiap notebook di `code/notebooks/` memakai `RETRAIN_MODELS = False` secara baku agar pembaca dapat memeriksa tabel, grafik, dan validasi submisi dalam beberapa detik; ubah ke `True` untuk memicu pelatihan ulang dari notebook.
+
+## Perkiraan Waktu Jalan & Pemakaian Memori
+
+Pengukuran dilakukan pada perangkat referensi (`macOS (arm64), 10 CPU`, RAM 32 GiB) dengan `SEED = 42`:
+
+| Tahap (`--stages`) | Cakupan Utama | Perkiraan Durasi | Peak RSS | Keluaran CSV |
+| --- | --- | ---: | ---: | --- |
+| `ritel` | Audit, panel 64 fitur, 6 model + 3 ablasi, refit Des 2024, simulasi stok | ~16 menit | ~17,6 GiB | `prediksi_regresi.csv` (128.000 baris) |
+| `segmentasi` | Audit DuckDB, 38 fitur 5 sumber, 23 eksperimen + 5-run ARI, refit hari 630 | ~3 menit | ~6,4 GiB | `cluster.csv` (500.000 baris) |
+| `fraud` | Audit 5 jt baris, SGD streaming, LGBM 526 -> Top-80, 3 GBDT + SHAP, refit | ~33 menit | ~11,0 GiB | `prediksi_klasifikasi.csv` (500.000 baris) |
+| **Total penuh** | **`python code/run_all.py`** | **~52 menit** | **~17,6 GiB** | **3 CSV + 22 tabel + 12 grafik** |
 
 ## Versi Pustaka, Perangkat Keras, & Random Seed
 
