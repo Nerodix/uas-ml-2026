@@ -1,0 +1,57 @@
+{
+  "ablation": [
+    {
+      "delta_mae": 0.0,
+      "delta_promo_wape_pp": 0.0,
+      "delta_wape_pp": 0.0,
+      "experiment": "Penuh (semua 5 kelompok)",
+      "mae": 11.872920576517997,
+      "n_features": 64,
+      "promo_wape_pct": 24.265120623958428,
+      "removed_group": "-",
+      "slow_wape_pct": 45.39501112656583,
+      "train_time_sec": 121.26,
+      "wape_pct": 24.90096175172086
+    },
+    {
+      "delta_mae": 4.325585737743159,
+      "delta_promo_wape_pp": 9.592550407783289,
+      "delta_wape_pp": 9.072009225965903,
+      "experiment": "Tanpa promo_schedule",
+      "mae": 16.198506314261156,
+      "n_features": 54,
+      "promo_wape_pct": 33.85767103174172,
+      "removed_group": "promo_schedule",
+      "slow_wape_pct": 51.91325987722964,
+      "train_time_sec": 116.673,
+      "wape_pct": 33.972970977686764
+    },
+    {
+      "delta_mae": 1.221357690295969,
+      "delta_promo_wape_pp": 2.7304275857620546,
+      "delta_wape_pp": 2.5615416977841328,
+      "experiment": "Tanpa seasonality",
+      "mae": 13.094278266813966,
+      "n_features": 52,
+      "promo_wape_pct": 26.995548209720482,
+      "removed_group": "seasonality",
+      "slow_wape_pct": 47.18564283863714,
+      "train_time_sec": 135.885,
+      "wape_pct": 27.462503449504993
+    },
+    {
+      "delta_mae": 0.07534242146188497,
+      "delta_promo_wape_pp": 0.19551876055699324,
+      "delta_wape_pp": 0.15801493347937878,
+      "experiment": "Tanpa hierarchy_history",
+      "mae": 11.948262997979882,
+      "n_features": 56,
+      "promo_wape_pct": 24.46063938451542,
+      "removed_group": "hierarchy_history",
+      "slow_wape_pct": 45.38537712298596,
+      "train_time_sec": 136.607,
+      "wape_pct": 25.05897668520024
+    }
+  ],
+  "base_model": "LightGBM (Tweedie)"
+}

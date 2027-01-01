@@ -1,0 +1,7 @@
+model,feature_set,settings,wape_pct,mae,rmse,bias,slow_wape_pct,promo_wape_pct,train_time_sec,peak_rss_mb,hardware
+Baseline 4-pekan,Rata-rata 4 pekan terakhir,Mean(t-3..t) konstan h=1..4,38.0364,18.136,41.5686,-5.811,57.6456,40.6464,0.067,4601.77,"macOS (arm64), 10 CPU"
+Ridge (log1p),"Lengkap (64 fitur, non-produk OHE)","alpha=25, target log1p",25.8168,12.3096,26.3508,-3.6371,47.2758,25.7733,50.904,17607.16,"macOS (arm64), 10 CPU"
+LightGBM (MAE),Lengkap (64 fitur),"L1, 800 trees, leaves=127, lr=0.055",24.846,11.8467,26.1676,-2.6525,45.6027,24.5602,132.574,17607.16,"macOS (arm64), 10 CPU"
+LightGBM (Tweedie),Lengkap (64 fitur),"Tweedie p=1.25, 800 trees, leaves=127, lr=0.055",24.901,11.8729,24.5289,-1.6009,45.395,24.2651,121.26,17607.16,"macOS (arm64), 10 CPU"
+XGBoost (Tweedie),Lengkap (64 fitur),"Tweedie p=1.25, hist, 600 trees, depth=8, lr=0.055",24.829,11.8386,24.516,-1.2383,45.2882,24.2668,83.676,17607.16,"macOS (arm64), 10 CPU"
+Ensemble (LGBM + XGB),Lengkap (64 fitur),"0,50 LightGBM-Tweedie + 0,50 XGBoost-Tweedie",24.7373,11.7949,24.3842,-1.4196,45.2472,24.1246,204.936,17607.16,"macOS (arm64), 10 CPU"
