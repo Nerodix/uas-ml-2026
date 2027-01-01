@@ -36,13 +36,15 @@ jobs:
           EOF
 
       - name: Lint and format check (Ruff)
+        working-directory: code
         run: |
-          ruff check --config code/pyproject.toml code
-          ruff format --config code/pyproject.toml --check code
+          ruff check --config pyproject.toml .
+          ruff format --config pyproject.toml --check .
 
       - name: Run unit tests (Pytest)
+        working-directory: code
         run: |
-          pytest -c code/pyproject.toml code/tests
+          pytest -c pyproject.toml tests
 
       - name: Validate committed prediction CSVs
         run: |
