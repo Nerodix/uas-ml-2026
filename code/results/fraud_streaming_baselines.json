@@ -1,0 +1,66 @@
+{
+  "baselines": [
+    {
+      "metrics": {
+        "average_precision": 0.1920549665196598,
+        "brier_score": 0.009966604626190286,
+        "daily_caught_max": 83,
+        "daily_caught_median": 76.0,
+        "daily_caught_min": 69,
+        "false_alarms": 3481,
+        "k_per_day": 250,
+        "log_loss": 0.04653969735376747,
+        "missed_fraud": 4124,
+        "n_caught": 1519,
+        "n_days": 20,
+        "n_reviewed": 5000,
+        "n_true_fraud": 5643,
+        "precision_at_k": 0.3038,
+        "recall_at_k": 0.26918305865674286,
+        "rupiah_recall_at_k": 0.44295999030961825
+      },
+      "model": "SGD Streaming (80 non-riwayat)",
+      "n_features": 80,
+      "profile": {
+        "elapsed_sec": 11.869,
+        "hardware": "macOS (arm64), 10 CPU",
+        "label": "SGD Streaming (80 non-riwayat)",
+        "peak_rss_mb": 1267.89,
+        "rss_before_mb": 754.2
+      },
+      "settings": "SGD log_loss (partial_fit streaming), alpha=1e-4, log1p+Std"
+    },
+    {
+      "metrics": {
+        "average_precision": 0.17214784533733601,
+        "brier_score": 0.010131687947218016,
+        "daily_caught_max": 81,
+        "daily_caught_median": 69.5,
+        "daily_caught_min": 63,
+        "false_alarms": 3593,
+        "k_per_day": 250,
+        "log_loss": 0.048052977303510394,
+        "missed_fraud": 4236,
+        "n_caught": 1407,
+        "n_days": 20,
+        "n_reviewed": 5000,
+        "n_true_fraud": 5643,
+        "precision_at_k": 0.2814,
+        "recall_at_k": 0.24933545986177566,
+        "rupiah_recall_at_k": 0.42038140078681685
+      },
+      "model": "SGD Streaming (512 lengkap)",
+      "n_features": 512,
+      "profile": {
+        "elapsed_sec": 75.782,
+        "hardware": "macOS (arm64), 10 CPU",
+        "label": "SGD Streaming (512 lengkap)",
+        "peak_rss_mb": 4480.08,
+        "rss_before_mb": 1318.08
+      },
+      "settings": "SGD log_loss (partial_fit streaming), alpha=1e-4, log1p+Std"
+    }
+  ],
+  "history_gain_ap_pp": -1.9907121182323795,
+  "history_gain_recall_at_250_pp": -1.9847598794967198
+}
