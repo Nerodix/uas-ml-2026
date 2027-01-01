@@ -1,0 +1,50 @@
+{
+  "audit_slow_threshold": 9.41891891891892,
+  "december_weekly_forecast": [
+    {
+      "awal_pekan": "2024-12-02",
+      "discount_rate": 0.283875,
+      "event_rate": 0.125,
+      "mean_pred_unit": 53.19376764343517,
+      "total_pred_units": 1702200.5645899256
+    },
+    {
+      "awal_pekan": "2024-12-09",
+      "discount_rate": 0.27925,
+      "event_rate": 0.0625,
+      "mean_pred_unit": 52.97559538635694,
+      "total_pred_units": 1695219.0523634222
+    },
+    {
+      "awal_pekan": "2024-12-16",
+      "discount_rate": 0.2803125,
+      "event_rate": 0.34375,
+      "mean_pred_unit": 57.11105812445925,
+      "total_pred_units": 1827553.859982696
+    },
+    {
+      "awal_pekan": "2024-12-23",
+      "discount_rate": 0.27934375,
+      "event_rate": 0.21875,
+      "mean_pred_unit": 44.81651390516893,
+      "total_pred_units": 1434128.4449654059
+    }
+  ],
+  "largest_miss_abs_error": 813.2092569072752,
+  "refit_profile": {
+    "elapsed_sec": 203.161,
+    "hardware": "macOS (arm64), 10 CPU",
+    "label": "ritel_final_refit",
+    "peak_rss_mb": 17607.16,
+    "rss_before_mb": 17607.16
+  },
+  "restock_normal_saving_pct": 26.490979176858414,
+  "selected_model": "Ensemble (LGBM + XGB)",
+  "submission_validation": {
+    "max_unit": 2021.5097873589543,
+    "median_unit": 26.163489113278942,
+    "min_unit": 0.5209331813932134,
+    "rows": 128000,
+    "total_units": 6659101.92190145
+  }
+}
