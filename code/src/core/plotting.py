@@ -74,7 +74,7 @@ def configure_plot_style() -> None:
             "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
             "font.size": 8.5,
             "axes.titlesize": 9.5,
-            "axes.titleweight": "semibold",
+            "axes.titleweight": "bold",
             "axes.labelsize": 8.5,
             "axes.edgecolor": "#495057",
             "axes.linewidth": 0.7,
