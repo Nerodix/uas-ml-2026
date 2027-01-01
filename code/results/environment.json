@@ -1,0 +1,45 @@
+{
+  "dataset_counts": {
+    "fraud": {
+      "test_files": 2,
+      "train_files": 16,
+      "val_files": 2
+    },
+    "ritel": {
+      "files": [
+        "train.csv",
+        "validation.csv",
+        "test.csv",
+        "stok.csv",
+        "sample_submission.csv"
+      ]
+    },
+    "segmentasi": {
+      "browsing_files": 21,
+      "transaction_files": 21
+    }
+  },
+  "datasets_verified": true,
+  "hardware": "macOS (arm64), 10 CPU",
+  "packages": {
+    "catboost": "1.2.10",
+    "duckdb": "2.0.1",
+    "imbalanced-learn": "0.14.2",
+    "joblib": "1.6.0",
+    "lightgbm": "4.7.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.2.6",
+    "optuna": "5.1.0",
+    "pandas": "3.1.2",
+    "pyarrow": "27.0.0",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "seaborn": "0.13.2",
+    "shap": "0.54.1",
+    "statsmodels": "0.15.0",
+    "umap-learn": "0.6.1",
+    "xgboost": "3.5.0"
+  },
+  "python": "3.12.13",
+  "seed": 42
+}

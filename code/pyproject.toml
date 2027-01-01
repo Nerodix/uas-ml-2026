@@ -1,0 +1,65 @@
+[project]
+name = "uas-ml-2026"
+version = "0.1.0"
+description = "Pipeline reproduksibel UAS Machine Learning 2026 (Deteksi Fraud, Peramalan Ritel, dan Segmentasi Pelanggan)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "catboost>=1.2.8",
+    "duckdb>=1.2.0",
+    "imbalanced-learn>=0.13.0",
+    "joblib>=1.4.2",
+    "lightgbm>=4.6.0",
+    "matplotlib>=3.10.0",
+    "numpy>=2.1.0,<2.3.0",
+    "optuna>=4.2.0",
+    "pandas>=2.2.3",
+    "pyarrow>=19.0.0",
+    "scikit-learn>=1.6.1",
+    "scipy>=1.15.0",
+    "seaborn>=0.13.2",
+    "shap>=0.47.0",
+    "statsmodels>=0.14.4",
+    "tqdm>=4.67.1",
+    "umap-learn>=0.5.7",
+    "xgboost>=2.1.4",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29.0",
+    "nbformat>=5.10.4",
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "D"]
+ignore = [
+    "D100",  # modul internal kecil boleh tanpa docstring bila kosong (__init__.py)
+    "D104",  # __init__.py tidak wajib punya docstring panjang
+    "D203",  # konflik dengan D211 (Google convention)
+    "D213",  # konflik dengan D212 (Google convention)
+    "D400",  # judul docstring Bahasa Indonesia tidak selalu cocok dengan aturan tanda baca Inggris
+    "D415",  # sama dengan D400
+    "E501",  # panjang baris ditangani oleh ruff format
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["D101", "D102", "D103"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-and-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lightweight test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pandas pyarrow scikit-learn pytest ruff
+
+      - name: Compile-check all Python files
+        run: |
+          python - <<'EOF'
+          import pathlib
+          import py_compile
+
+          files = sorted(pathlib.Path("code").rglob("*.py"))
+          for path in files:
+              py_compile.compile(str(path), doraise=True)
+          print(f"Syntax OK: {len(files)} file Python")
+          EOF
+
+      - name: Lint and format check (Ruff)
+        run: |
+          ruff check --config code/pyproject.toml code
+          ruff format --config code/pyproject.toml --check code
+
+      - name: Run unit tests (Pytest)
+        run: |
+          pytest -c code/pyproject.toml code/tests
+
+      - name: Validate committed prediction CSVs
+        run: |
+          python - <<'EOF'
+          import csv
+          import math
+          import pathlib
+
+          def check_klasifikasi(path: pathlib.Path) -> None:
+              with path.open(newline="", encoding="utf-8") as fh:
+                  reader = csv.reader(fh)
+                  header = next(reader)
+                  assert header == ["event_id", "probability"], f"Header salah: {header}"
+                  seen: set[str] = set()
+                  count = 0
+                  for row in reader:
+                      assert len(row) == 2, f"Jumlah kolom salah pada baris {count + 2}"
+                      eid, prob_s = row
+                      assert eid and eid not in seen, f"event_id kosong/duplikat: {eid}"
+                      seen.add(eid)
+                      prob = float(prob_s)
+                      assert math.isfinite(prob) and 0.0 <= prob <= 1.0, (
+                          f"Probabilitas di luar [0, 1]: {prob_s}"
+                      )
+                      count += 1
+              assert count == 500_000, f"Jumlah baris harus 500.000, ditemukan {count}"
+              print(f"OK: {path.name} ({count:,} baris)")
+
+          def check_regresi(path: pathlib.Path) -> None:
+              with path.open(newline="", encoding="utf-8") as fh:
+                  reader = csv.reader(fh)
+                  header = next(reader)
+                  assert header == ["id", "unit"], f"Header salah: {header}"
+                  seen: set[str] = set()
+                  count = 0
+                  for row in reader:
+                      assert len(row) == 2, f"Jumlah kolom salah pada baris {count + 2}"
+                      rid, unit_s = row
+                      assert rid and rid not in seen, f"id kosong/duplikat: {rid}"
+                      seen.add(rid)
+                      unit = float(unit_s)
+                      assert math.isfinite(unit) and unit >= 0.0, (
+                          f"Prediksi unit tidak valid: {unit_s}"
+                      )
+                      count += 1
+              assert count == 128_000, f"Jumlah baris harus 128.000, ditemukan {count}"
+              print(f"OK: {path.name} ({count:,} baris)")
+
+          def check_cluster(path: pathlib.Path) -> None:
+              with path.open(newline="", encoding="utf-8") as fh:
+                  reader = csv.reader(fh)
+                  header = next(reader)
+                  assert header == ["customer_id", "cluster"], f"Header salah: {header}"
+                  seen: set[str] = set()
+                  labels: set[int] = set()
+                  noise = 0
+                  count = 0
+                  for row in reader:
+                      assert len(row) == 2, f"Jumlah kolom salah pada baris {count + 2}"
+                      cid, cl_s = row
+                      assert cid and cid not in seen, f"customer_id kosong/duplikat: {cid}"
+                      seen.add(cid)
+                      cl = int(cl_s)
+                      assert cl == -1 or (0 <= cl <= 9999), f"Label klaster di luar rentang: {cl}"
+                      if cl == -1:
+                          noise += 1
+                      else:
+                          labels.add(cl)
+                      count += 1
+              assert count == 500_000, f"Jumlah baris harus 500.000, ditemukan {count}"
+              assert 2 <= len(labels) <= 30, f"Jumlah segmen harus 2..30, ditemukan {len(labels)}"
+              assert noise / count <= 0.10, f"Proporsi noise melebihi 10%: {noise / count:.4f}"
+              print(
+                  f"OK: {path.name} ({count:,} baris, {len(labels)} segmen, "
+                  f"noise={noise / count:.2%})"
+              )
+
+          checks = [
+              ("prediksi_klasifikasi.csv", check_klasifikasi),
+              ("prediksi_regresi.csv", check_regresi),
+              ("cluster.csv", check_cluster),
+          ]
+          for filename, validator in checks:
+              path = pathlib.Path(filename)
+              if path.is_file():
+                  validator(path)
+              else:
+                  print(f"SKIP: {filename} belum dibuat pada tahap ini")
+          EOF
