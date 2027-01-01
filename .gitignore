@@ -1,0 +1,37 @@
+# Dataset mentah (direktori maupun symlink; tidak disimpan di Git)
+/data
+/data/
+data-uas/
+*.zip
+*.csv.gz
+*.parquet
+*.feather
+
+# Lingkungan Python & cache perkakas
+.venv/
+code/.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Artefak antara & biner model terlatih (direproduksi lewat kode)
+code/cache/
+code/models/
+catboost_info/
+*.pkl
+*.joblib
+*.cbm
+*.ubj
+
+# Berkas sistem & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.zed/
